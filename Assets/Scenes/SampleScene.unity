@@ -227,7 +227,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalScale: {x: 10, y: 2, z: 10}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -621,7 +621,9 @@ GameObject:
   - component: {fileID: 466213262}
   - component: {fileID: 466213261}
   - component: {fileID: 466213265}
+  - component: {fileID: 466213267}
   - component: {fileID: 466213266}
+  - component: {fileID: 466213268}
   m_Layer: 8
   m_Name: Guardia
   m_TagString: Untagged
@@ -738,7 +740,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c849ab97447dad546a9dfdd82ef481ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FieldOfViewSensor
-  viewRadius: 5
+  viewRadius: 10
   viewAngle: 90
   targetMask:
     serializedVersion: 2
@@ -761,6 +763,52 @@ MonoBehaviour:
   alertText: {fileID: 1597317094}
   canvasTransform: {fileID: 1422332429}
   suspiciousDuration: 3
+  patrolSpeed: 2.5
+  investigateSpeed: 4
+  chaseSpeed: 6.5
+--- !u!114 &466213267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 466213260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9ce86c3d1a1d4e48b8de4a45123698e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SteeringAgent
+  maxSpeed: 6
+  maxForce: 15
+  slowingRadius: 2.5
+  wanderCircleDistance: 2.5
+  wanderCircleRadius: 1.5
+  wanderJitter: 200
+--- !u!143 &466213268
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 466213260}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 2
+  m_Radius: 0.5
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &487326548
 GameObject:
   m_ObjectHideFlags: 0
@@ -1028,7 +1076,7 @@ Transform:
   m_GameObject: {fileID: 1046796710}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.934, y: 2, z: -0.381}
+  m_LocalPosition: {x: 1.06, y: 2, z: -0.69}
   m_LocalScale: {x: 4, y: 4, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

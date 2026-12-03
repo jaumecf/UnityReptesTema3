@@ -11,6 +11,9 @@ public class PlayerMovement : MonoBehaviour
     [Header("Gravetat")]
     public float gravity = -9.81f;
 
+    // Propietat pública perquè el guàrdia pugui llegir la velocitat actual per al Pursuit
+    public Vector3 CurrentVelocity { get; private set; }
+    
     private CharacterController controller;
     private Vector3 velocity;
 
@@ -37,6 +40,9 @@ public class PlayerMovement : MonoBehaviour
         {
             // Triem velocitat segons si prem Shift (córrer) o no (caminar)
             float currentSpeed = Input.GetKey(KeyCode.LeftShift) ? runSpeed : walkSpeed;
+            
+            // Guardem el vector de velocitat horitzontal real del jugador
+            CurrentVelocity = direction * currentSpeed;
 
             // Movem el jugador
             controller.Move(direction * currentSpeed * Time.deltaTime);
@@ -44,6 +50,10 @@ public class PlayerMovement : MonoBehaviour
             // Rotem suaument el jugador cap a la direcció on camina
             Quaternion targetRotation = Quaternion.LookRotation(direction);
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+        }else
+        {
+            // Si el jugador està aturat, la seva velocitat és zero
+            CurrentVelocity = Vector3.zero;
         }
     }
 
