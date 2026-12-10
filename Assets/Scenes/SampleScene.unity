@@ -1325,7 +1325,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 203dc67b52b5fff4bbfbe61c022b42f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlockingManager
-  agentPrefab: {fileID: 0}
+  agentPrefab: {fileID: 7477512966087589638, guid: 4b77e1b1129f66748976c50f3505fe4b, type: 3}
   agentCount: 25
   spawnRadius: 8
   arenaRadius: 15
